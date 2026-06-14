@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Code Snippet</title>
+        <script src="script.js" defer></script>
+        <link rel="stylesheet" href="highlight/styles/base16/edge-dark.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <nav>
+            <div class="nav-div">
+                <div class="lang-select-show">
+                    <label for="lang-select">Language:</label>
+                    <select name="languages" id="lang-select">
+                        <!-- Options added via code -->
+                    </select>
+                    <label for="show-output-check">Show output:</label>
+                    <input type="checkbox" id="show-output-check"/>
+                </div>
+                <button class="btn" onclick="showSavePanel()">Save</button>
+            </div>
+        </nav>
+
+        <main>
+            <div class="main">
+                <div class="all-snippet" id="all-snippet">
+                    <div class="content code">
+                        <div id="snippet" class="codearea">
+                            <pre class="codeblock"><code class="language-plaintext" id="codeblock"></code></pre>
+                            <textarea id="editor" class="editor" spellcheck="false"></textarea>
+                        </div>
+                    </div>
+                    <div id="output-div" class="content output">
+                        <input type="text" id="output-name-input" spellcheck="false" value="Output:"/>
+                        <div id="output-snippet" class="codearea">
+                            <pre class="codeblock"><code class="language-plaintext" id="output-codeblock"></code></pre>
+                            <textarea id="output-editor" class="editor" spellcheck="false"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="popup" id="savepanel" >
+            <div class="background" onclick="hideSavePanel()"></div>
+            <div class="saveoptions">
+                <div class="scalepanel">
+                    <span>Scale: <span id="scaletext">x1</span></span>
+                    <input id="scalerange" type="range" min="1" max="10" step="0.1" value="1"/>
+                    <div>
+                        <span id="imgwidth">Width: </span>
+                        <br/>
+                        <span id="imgheight">Height: </span>
+                    </div>
+                </div>
+                <div class="saveinfopanel">
+                    <input id="filename" type="text" value="snippet"/><span>.png</span>
+                </div>
+                <div class="btnpanel">
+                    <button id="save" class="btn">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Project by <a href="https://github.com/klevin43" target="_blank">Kelvin Moreira</a>,
+            uses <a href="https://highlightjs.org/" target="_blank">hightlight.js</a> and
+            <a href="https://github.com/bubkoo/html-to-image" target="_blank">html-to-image</a>.
+        </footer>
+
+        <script src="highlight/highlight.min.js"></script>
+        <script src="html-to-image/html-to-image.min.js"></script>
+    </body>
+</html>
